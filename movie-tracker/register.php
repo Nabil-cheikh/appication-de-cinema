@@ -48,61 +48,91 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 }
 ?>
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inscription - Movie Tracker</title>
-</head>
+
+<?php
+$pageTitle = 'Inscription - Movie Tracker';
+require_once 'includes/head.php';
+?>
 <body>
-  <h1>Inscription</h1>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1 class="auth-title">Inscription</h1>
 
-  <?php if (!empty($errors)): ?>
-    <div style="color: red;">
-      <ul>
-        <?php foreach($errors as $error): ?>
-          <li><?= htmlspecialchars($error) ?></li>
-        <?php endforeach; ?>
-      </ul>
+      <?php if (!empty($errors)): ?>
+        <div class="alert alert-error">
+          <ul>
+            <?php foreach($errors as $error): ?>
+              <li><?= htmlspecialchars($error) ?></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endif; ?>
+
+      <?php if ($success): ?>
+        <div class="alert alert-success">
+          <p><strong>Compte créé avec succès ! 🎉</strong></p>
+          <p>Vous pouvez maintenant vous <a href="/login.php">connecter</a>.</p>
+        </div>
+        <div class="auth-links">
+          <p><a href="/index.php">← Retour à l'accueil</a></p>
+        </div>
+      <?php else: ?>
+        <form method="post" action="/register.php" class="auth-form">
+          <div class="auth-form-group">
+            <label for="name" class="auth-form-label">Nom</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              value="<?= htmlspecialchars($name ?? '') ?>"
+              class="auth-form-input"
+              placeholder="Votre nom"
+              required>
+          </div>
+
+          <div class="auth-form-group">
+            <label for="email" class="auth-form-label">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              value="<?= htmlspecialchars($email ?? '') ?>"
+              class="auth-form-input"
+              placeholder="votre@email.com"
+              required>
+          </div>
+
+          <div class="auth-form-group">
+            <label for="password" class="auth-form-label">Mot de passe</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="auth-form-input"
+              placeholder="••••••••"
+              required>
+          </div>
+
+          <div class="auth-form-group">
+            <label for="password_confirm" class="auth-form-label">Confirmer le mot de passe</label>
+            <input
+              type="password"
+              id="password_confirm"
+              name="password_confirm"
+              class="auth-form-input"
+              placeholder="••••••••"
+              required>
+          </div>
+
+          <button type="submit" class="auth-submit">Créer mon compte</button>
+        </form>
+
+        <div class="auth-links">
+          <p>Déjà un compte ? <a href="/login.php">Se connecter</a></p>
+          <p><a href="/index.php">← Retour à l'accueil</a></p>
+        </div>
+      <?php endif; ?>
     </div>
-  <?php endif; ?>
-
-  <?php if ($success): ?>
-    <p style="color: green;">
-      Compte créé avec succès 🎉
-      <a href="/index.php">Retour à l'accueil</a>
-    </p>
-  <?php else: ?>
-    <form method="post" action="register.php">
-      <div>
-        <label for="name">Nom :</label><br>
-        <input type="text" id="name" name="name"
-          value="<?= htmlspecialchars($name ?? '') ?>" required>
-      </div>
-
-      <div>
-        <label for="email">Email :</label><br>
-        <input type="text" id="email" name="email"
-          value="<?= htmlspecialchars($email ?? '') ?>" required>
-      </div>
-
-      <div>
-        <label for="password">Mot de passe :</label><br>
-        <input type="password" id="password" name="password" required>
-      </div>
-
-      <div>
-        <label for="password_confirm">Confirmer le mot de passe :</label><br>
-        <input type="password" id="password_confirm" name="password_confirm" required>
-      </div>
-
-      <button type="submit">Créer mon compte</button>
-    </form>
-  <?php endif; ?>
-
-  <p>
-    <a href="/index.php">← Retour à l'accueil</a>
-  </p>
+  </div>
 </body>
 </html>

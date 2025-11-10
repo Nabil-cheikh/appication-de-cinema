@@ -45,42 +45,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <title>Connexion - Movie Tracker</title>
-</head>
+<?php
+$pageTitle = 'Connexion - Movie Tracker';
+require_once 'includes/head.php';
+?>
+
 <body>
-  <h1>Connexion</h1>
+  <div class="auth-container">
+    <div class="auth-box">
+      <h1 class="auth-title">Connexion</h1>
 
-  <?php if (!empty($errors)): ?>
-    <div style="color: red;">
-      <ul>
-        <?php foreach($errors as $error): ?>
-          <li><?= htmlspecialchars($error) ?></li>
-        <?php endforeach; ?>
-      </ul>
+      <?php if (!empty($errors)): ?>
+        <div class="alert alert-error">
+          <ul>
+            <?php foreach($errors as $error): ?>
+              <li><?= htmlspecialchars($error) ?></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endif; ?>
+
+      <form method="post" action="/login.php" class="auth-form">
+        <div class="auth-form-group">
+          <label for="email" class="auth-form-label">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="<?= htmlspecialchars($email) ?>"
+            class="auth-form-input"
+            placeholder="votre@email.com"
+            required>
+        </div>
+
+        <div class="auth-form-group">
+          <label for="password" class="auth-form-label">Mot de passe</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            class="auth-form-input"
+            placeholder="••••••••"
+            required>
+        </div>
+
+        <button type="submit" class="auth-submit">Se connecter</button>
+      </form>
+
+      <div class="auth-links">
+        <p>Pas encore de compte ? <a href="/register.php">Créer un compte</a></p>
+        <p><a href="/index.php">← Retour à l'accueil</a></p>
+      </div>
     </div>
-  <?php endif; ?>
-
-  <form method="post" action="login.php">
-    <div>
-      <label for="email">Email: </label><br>
-      <input type="text" id="email" name="email"
-        value="<?= htmlspecialchars($email) ?>" required>
-    </div>
-
-    <div>
-      <label for="password">Mot de passe: </label><br>
-      <input type="password" id="password" name="password" required>
-    </div>
-
-    <button type="submit">Se connecter</button>
-  </form>
-
-  <p>
-    <a href="/index.php">← Retour à l'accueil</a>
-  </p>
+  </div>
 </body>
 </html>

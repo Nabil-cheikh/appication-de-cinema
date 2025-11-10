@@ -1,11 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Application de cinéma</title>
+  <title><?= $pageTitle ?? 'Movie Tracker' ?></title>
+  <link rel="stylesheet" href="/assets/css/style.css">
 </head>
-<body>
-  <p>Hello world</p>
-</body>
-</html>

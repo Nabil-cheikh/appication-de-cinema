@@ -35,3 +35,4 @@ function tmdb_request(string $endpoint, array $params = []): ?array {
 
   return $status === 200 ? json_decode($response, true) : null;
 }
+
