@@ -15,6 +15,9 @@ Un long travail d'ops. Sans parler de la configuraiton PHP et MariaDB. C'est en 
 
 Pour communiquer avec TMDb, il faut vous munir d'une clé API du site, que vous fournissez dans un fichier `config/secrets.php`.
 
+Le but à plus-ou-moins long terme est de gérer la table `watch_entries` afin de sauvegarder les films ou séries vues par un utilisateur. Pour le moment, la table qu'il faut pour tester l'app est `users` ayant ce schéma : 
+<img width="856" height="140" alt="image" src="https://github.com/user-attachments/assets/99337eff-7395-4264-a6a1-c664b31c3bc0" />
+
 ---
 
 Voici un aperçu de l'application développée :
