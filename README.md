@@ -15,4 +15,13 @@ Un long travail d'ops. Sans parler de la configuraiton PHP et MariaDB. C'est en 
 
 Pour communiquer avec TMDb, il faut vous munir d'une clé API du site, que vous fournissez dans un fichier `config/secrets.php`.
 
+---
+
+Voici un aperçu de l'application développée :
+
+<img width="1503" height="984" alt="image" src="https://github.com/user-attachments/assets/b4fdb5da-de8b-419b-a793-dbfe6d389ec3" />
+<img width="1441" height="964" alt="image" src="https://github.com/user-attachments/assets/63f099c4-3e81-4a76-ae44-9b6f5622275c" />
+<img width="1059" height="675" alt="image" src="https://github.com/user-attachments/assets/2eb3098e-c102-4090-8463-7a586ec1662e" />
+
+---
 Le projet est libre de droit
